@@ -16,9 +16,7 @@ Cette section est en cours de rédaction et sera complétée à l'avenir.
 Le contenu à promprement parler est écrit dans des fichiers textes au format
 Markdown / MyST (voir)
 
-:::{tip} Pour écrire le TM, il est conseillé d'utiliser le format MyST qui
-
-dispose d'une [extension Visual Studio Code très pratique](https://marketplace.visualstudio.com/items?itemName=ExecutableBookProject.myst-highlight).
+:::{tip} Pour écrire le TM, il est conseillé d'utiliser le format MyST qui dispose d'une [extension Visual Studio Code très pratique](https://marketplace.visualstudio.com/items?itemName=ExecutableBookProject.myst-highlight).
 :::
 
 ## Bien démarrer
