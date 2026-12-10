@@ -26,6 +26,7 @@ copyright = f'2021, {author}'
 
 # The full version, including alpha/beta/rc tags
 release = tmconfig.release
+today = tmconfig.date()
 
 
 # -- General configuration ---------------------------------------------------
@@ -89,9 +90,8 @@ myst_enable_extensions = ["colon_fence"]
 
 
 latex_elements = {
-   'papersize':"a4",
+  'papersize':"a4paper",
    'author': tmconfig.author,
-   'date': tmconfig.date(),
    'title': tmconfig.title,
    'release' : tmconfig.release,
    'releasename' : "Collège du sud, Travail de maturité",
@@ -109,7 +109,7 @@ latex_elements = {
   '<<seminary_title>>', tmconfig.seminary_title
 )
 .replace(
-  '<<customize_infos>>', r'Modifiez les informations de cette page dans le fichier {\verb tsource/tmconfig.py}' if tmconfig.first_name == 'Prénom' else ''
+  '<<customize_infos>>', r'Modifiez les informations de cette page dans le fichier \texttt{source/tmconfig.py}' if tmconfig.first_name == 'Prénom' else ''
 )
 }
 
@@ -133,7 +133,7 @@ latex_documents = [
 latex_show_pagerefs = True
 
 # If true, show URL addresses after external links.
-latex_show_urls = True
+latex_show_urls = 'inline'
 
 # Documents to append as an appendix to all manuals.
 #latex_appendices = []

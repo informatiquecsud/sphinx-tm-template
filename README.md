@@ -1,128 +1,108 @@
 # sphinx-tm-template
 
-Ce dépôt est un template de base utilisable pour écrire ton travail de maturité
-dans le séminaire d'informatique du Collège du Sud.
+Ce dépôt est un template pour écrire votre travail de maturité dans le séminaire
+d'informatique du Collège du Sud.
 
 ## Installation
 
-### Prérequis sur votre machine locale
+Commencez par créer un fork du dépôt
+https://github.com/informatiquecsud/sphinx-tm-template dans votre compte GitHub.
+Utilisez ensuite l'adresse de votre fork pour le cloner.
 
-Il faut commencer par installer Python 3 sur la machine pour pouvoir exécuter
-les commandes suivantes. Normalement, les versions récentes de Linux et Mac OS
-disposent déjà d'un interpréteur Python. De plus, les commandes suivantes
-doivent être installées
+### Windows avec WSL (Ubuntu)
 
-- `pip`
-- `virtualenv`
-
-Si ce n'est pas le cas, on peut les installer sous Linux avec la commande
+Installez [WSL et Ubuntu](https://learn.microsoft.com/fr-fr/windows/wsl/install),
+puis ouvrez un terminal Ubuntu. Installez les outils nécessaires :
 
 ```bash
-sudo apt-get install python3-pip python3-venv
+sudo apt update
+sudo apt install git make curl ca-certificates
+curl -LsSf https://astral.sh/uv/install.sh | sh
 ```
 
-### Installation de Sphinx
-
-Pour installer ce template Sphinx, il suffit de se trouver dans un terminal Linux disposant de la command `git` et de faire
+Fermez et rouvrez le terminal pour que `uv` soit disponible, puis clonez votre fork :
 
 ```bash
-# Cloner le dépôt
-git clone https://github.com/informatiquecsud/sphinx-tm-template.git
+git clone https://github.com/VOTRE-UTILISATEUR/sphinx-tm-template.git
 cd sphinx-tm-template
-
-# Création de l'environnement virtuel
-python -m venv venv
-
-# Activer l'environnement virtual Python
-source venv/bin/activate
-
-# Installation de Sphinx et autres dépendances
-pip install -r requirements.txt
 ```
+
+Pour compiler le PDF, installez LaTeX dans Ubuntu :
+
+```bash
+sudo apt install latexmk texlive-latex-extra texlive-lang-french texlive-fonts-recommended texlive-fonts-extra
+```
+
+Le paquet `texlive-fonts-extra` est volumineux ; il fournit notamment les
+icônes utilisées dans le PDF.
+
+### macOS
+
+Installez les [outils en ligne de commande Xcode](https://developer.apple.com/xcode/resources/)
+et [Homebrew](https://brew.sh/). Dans le terminal, installez Git, uv et MacTeX :
+
+```bash
+xcode-select --install
+brew install git uv
+brew install --cask mactex
+```
+
+Rouvrez le terminal après l'installation de MacTeX, puis clonez votre fork :
+
+```bash
+git clone https://github.com/VOTRE-UTILISATEUR/sphinx-tm-template.git
+cd sphinx-tm-template
+```
+
+### Environnement Python (WSL et macOS)
+
+Depuis la racine du dépôt, utilisez uv pour installer Python 3.12 et les
+dépendances verrouillées dans `requirements.txt` :
+
+```bash
+uv python install 3.12
+uv venv --python 3.12
+source .venv/bin/activate
+uv pip sync requirements.txt
+```
+
+Dans chaque nouveau terminal, retournez à la racine du dépôt et activez
+l'environnement avec `source .venv/bin/activate` avant d'utiliser `make`.
+
+Pour mettre à jour les dépendances, modifiez au besoin `requirements.in`, puis
+exécutez `uv pip compile --upgrade requirements.in -o requirements.txt` et
+`uv pip sync requirements.txt`.
 
 ## Configuration de Sphinx
 
-Il faut insérer vos informations (auteur, titre, ... ) dans le fichier
-`source/tmconfig.py`. Ce fichier est ensuite automatiquement importé dans le module `conf.py` qui permet de configurer Sphinx.
+Renseignez votre nom, le titre et les autres informations dans
+`source/tmconfig.py`.
 
-## Génération des documents cibles
+## Génération des documents
 
-### Compilation en HTML
+Depuis la racine du dépôt, avec l'environnement virtuel activé :
 
-Pour compiler les fichiers Sphinx en HTML, il faut entrer la commande suivante depuis le dossier racine du projet contenant le fichier `Makefile` :
+### HTML et prévisualisation
 
 ```bash
 make livehtml
 ```
 
-### Compilation en LaTeX (PDF)
+Ouvrez http://localhost:8000/ dans votre navigateur. La page se reconstruit lors
+des modifications. Arrêtez le serveur avec `Ctrl+C`.
 
-Pour pouvoir générer le PDF, il faut au préalable installer LaTeX sur le système. Sur un système Linux, il suffit de faire les commandes
-
-```bash
-sudo apt update
-sudo apt-get install texlive-latex-extra texlive-lang-french texlive-fonts-recommended latexmk
-```
-
-Sur les machines Windows, l'installation risque d'être plus compliquée, raison pour laquelle il est conseillé de compiler votre travail directement dans Cloud9 ou dans le Bash Ubuntu de Windows 10.
-
-Ensuite, pour générer le PDF, il suffit de faire depuis la racine du dépôt où se trouve le fichier `Makefile` principal :
+### PDF
 
 ```bash
 make tmpdf
 ```
 
-et de se rendre dans le dossier `build/latex/` et ouvrir le fichier `tm-ecrit.pdf` généré par LaTeX.
+Le résultat se trouve dans `build/latex/tm-ecrit.pdf`.
 
-## Visualisation des pages HTML générées
+### Visualisation du PDF dans VSCode
 
-### Depuis une machine de développement locale
+Vous pouvez installer une extension de VSCode telle que
+https://marketplace.visualstudio.com/items?itemName=tomoki1207.pdf pour
+visualiser le PDF directement dans VSCode, ce qui permet de mettre à jour la
+visualisation à chaque fois que le PDF est compilé.
 
-Il suffit ensuite, pour visualiser le résultat, de visiter http://localhost:8000/ dans le navigateur Web.
-
-## Cloner le dépôt
-
-Le plus simple, pour démarrer, est de forker ce dépôt dans votre propre compte
-GitHub et cloner ce dernier sur votre machine locale ou dans un IDE en ligne tel
-que Gitpod.
-
-## Écrire son travail de maturité sur Gitpod
-
-L'IDE en ligne Gitpod permet de disposer de machines virtuelles complètes sur
-lesquelles faire tourner la chaines d'outils Sphinx / LaTeX pour écrire la
-documentation des projets de TM en informatique.
-
-Voici les étapes à suivre:
-
-1. Forker le dépôt https://github.com/informatiquecsud/sphinx-tm-template/ dans
-   votre compte GitHub.
-
-2. Ouvrir votre version du dépôt sur GitHub et, dans la barre d'adresse du
-   navigateur Web, rajouter `https://gitpod.io#` tout à gauche de l'adresse de
-   votre dépôt GitHub. Pour que cela fonctionne, vous devez avoir un compte sur
-   la plateforme https://gitpod.io/.
-
-3. Dans Gitpod, il faut commencer par installer Sphinx avec
-
-   ```bash
-   pip install -r requirements.txt
-   ```
-
-4. Vous pouvez ensuite générer le HTML avec
-
-   ```bash
-   make livehtml
-   ```
-
-5. Pour générer le PDF, il suffit d'exécuter la commande suivante dans un
-   terminal.
-
-   ```bash
-   make tmpdf
-   ```
-
-## Installation de LaTeX
-
-### Sur Gitpod
-
-### Sur Linux Ubuntu
