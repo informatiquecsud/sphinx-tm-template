@@ -1,4 +1,4 @@
-myst-parser
+myst-parser[linkify]
 sphinx
 sphinx-autobuild
 sphinx-book-theme

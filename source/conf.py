@@ -83,7 +83,7 @@ html_theme_options = {
 
 
 ####### MyST configuration
-myst_enable_extensions = ["colon_fence"]
+myst_enable_extensions = ["colon_fence", "linkify"]
 
 
 # -- Options for LaTeX output ---------------------------------------------
@@ -133,7 +133,7 @@ latex_documents = [
 latex_show_pagerefs = True
 
 # If true, show URL addresses after external links.
-latex_show_urls = 'inline'
+latex_show_urls = True
 
 # Documents to append as an appendix to all manuals.
 #latex_appendices = []
